@@ -1,0 +1,849 @@
+{
+  "project": "Halcyon",
+  "level_id": "forest_01_verdant_woods",
+  "level_name": "Forest 1 - Verdant Woods",
+  "revision": "1.0",
+  "units": "metres",
+  "coordinate_system": {
+    "origin": "southwest corner of playable bounds",
+    "x_axis": "east",
+    "y_axis": "north",
+    "bounds": {
+      "width": 100,
+      "length": 120
+    },
+    "height_reference": "relative elevation in metres above entrance floor"
+  },
+  "design_targets": {
+    "genre": "third-person action RPG dungeon",
+    "visual_direction": "semi-realistic fantasy environment with mature proportions, natural materials, weathered stone ruins, dense woodland, turquoise water and subtle blue sci-fi energy accents",
+    "hardware_target": "mid-range mobile",
+    "frame_rate_target": "adaptive 30-60 FPS",
+    "camera": "flexible third-person camera with adjustable distance",
+    "completion_rule": "all four switches must be activated before the exit gate opens",
+    "switch_order": "any order",
+    "save_points": 0,
+    "backtracking": "minimized through looped paths and central connections"
+  },
+  "regions": [
+    {
+      "id": "entrance",
+      "name": "Southern Forest Entrance",
+      "center": [
+        50,
+        8
+      ],
+      "elevation": 0,
+      "purpose": "entry, orientation and introductory encounter"
+    },
+    {
+      "id": "south_hub",
+      "name": "Lower Trail Junction",
+      "center": [
+        50,
+        23
+      ],
+      "elevation": 1,
+      "purpose": "distributes players toward the four regions"
+    },
+    {
+      "id": "southwest",
+      "name": "Sunken Woodland",
+      "center": [
+        16,
+        43
+      ],
+      "elevation": 2,
+      "purpose": "Switch 3 region; enclosed roots, shallow stream and optional cache"
+    },
+    {
+      "id": "northwest",
+      "name": "Overgrown Ruins",
+      "center": [
+        23,
+        88
+      ],
+      "elevation": 7,
+      "purpose": "Switch 1 region; broken courtyard and collapsed wall"
+    },
+    {
+      "id": "central",
+      "name": "Central Ruin Clearing",
+      "center": [
+        50,
+        58
+      ],
+      "elevation": 4,
+      "purpose": "large landmark hub and cross-map connector"
+    },
+    {
+      "id": "northeast",
+      "name": "Waterfall Ridge",
+      "center": [
+        82,
+        87
+      ],
+      "elevation": 9,
+      "purpose": "Switch 2 region; waterfall terrace and exit approach"
+    },
+    {
+      "id": "southeast",
+      "name": "Woodland Encampment",
+      "center": [
+        84,
+        37
+      ],
+      "elevation": 3,
+      "purpose": "Switch 4 region; abandoned barricaded camp"
+    },
+    {
+      "id": "exit",
+      "name": "Northern Exit Gate",
+      "center": [
+        91,
+        109
+      ],
+      "elevation": 10,
+      "purpose": "locked exit to next floor"
+    }
+  ],
+  "switches": [
+    {
+      "id": "switch_1",
+      "label": "Switch 1",
+      "region": "northwest",
+      "position": [
+        22,
+        94
+      ],
+      "elevation": 7,
+      "order": "any",
+      "guard_encounters": [
+        "E5"
+      ],
+      "required": true
+    },
+    {
+      "id": "switch_2",
+      "label": "Switch 2",
+      "region": "northeast",
+      "position": [
+        82,
+        96
+      ],
+      "elevation": 9,
+      "order": "any",
+      "guard_encounters": [
+        "E8"
+      ],
+      "required": true
+    },
+    {
+      "id": "switch_3",
+      "label": "Switch 3",
+      "region": "southwest",
+      "position": [
+        14,
+        48
+      ],
+      "elevation": 2,
+      "order": "any",
+      "guard_encounters": [
+        "E3"
+      ],
+      "required": true
+    },
+    {
+      "id": "switch_4",
+      "label": "Switch 4",
+      "region": "southeast",
+      "position": [
+        88,
+        29
+      ],
+      "elevation": 3,
+      "order": "any",
+      "guard_encounters": [
+        "E10"
+      ],
+      "required": true
+    }
+  ],
+  "exit_gate": {
+    "id": "exit_gate",
+    "position": [
+      91,
+      109
+    ],
+    "elevation": 10,
+    "initial_state": "locked",
+    "unlock_condition": "switch_1 && switch_2 && switch_3 && switch_4",
+    "on_unlock": "play gate-open event and enable transition trigger"
+  },
+  "paths": [
+    {
+      "id": "P01",
+      "name": "Entrance to Lower Junction",
+      "type": "main",
+      "width": 4,
+      "points": [
+        [
+          50,
+          8
+        ],
+        [
+          50,
+          15
+        ],
+        [
+          50,
+          23
+        ]
+      ],
+      "surface": "packed earth and exposed roots"
+    },
+    {
+      "id": "P02",
+      "name": "Lower Junction to Central Clearing",
+      "type": "main",
+      "width": 4,
+      "points": [
+        [
+          50,
+          23
+        ],
+        [
+          47,
+          34
+        ],
+        [
+          50,
+          45
+        ],
+        [
+          50,
+          58
+        ]
+      ],
+      "surface": "stone-set woodland trail"
+    },
+    {
+      "id": "P03",
+      "name": "Southwest Main Approach",
+      "type": "main",
+      "width": 4,
+      "points": [
+        [
+          50,
+          23
+        ],
+        [
+          39,
+          27
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          21,
+          39
+        ],
+        [
+          16,
+          43
+        ],
+        [
+          14,
+          48
+        ]
+      ],
+      "surface": "earth, roots and stepping stones"
+    },
+    {
+      "id": "P04",
+      "name": "Southwest Return Loop",
+      "type": "secondary",
+      "width": 3,
+      "points": [
+        [
+          14,
+          48
+        ],
+        [
+          17,
+          59
+        ],
+        [
+          28,
+          63
+        ],
+        [
+          39,
+          59
+        ],
+        [
+          50,
+          58
+        ]
+      ],
+      "surface": "raised timber boardwalk and stone"
+    },
+    {
+      "id": "P05",
+      "name": "Northwest Climb",
+      "type": "main",
+      "width": 3.5,
+      "points": [
+        [
+          50,
+          58
+        ],
+        [
+          41,
+          66
+        ],
+        [
+          32,
+          74
+        ],
+        [
+          25,
+          83
+        ],
+        [
+          22,
+          94
+        ]
+      ],
+      "surface": "switchback stone stair and dirt trail"
+    },
+    {
+      "id": "P06",
+      "name": "Northwest-Northeast Upper Ridge",
+      "type": "main",
+      "width": 4,
+      "points": [
+        [
+          22,
+          94
+        ],
+        [
+          34,
+          101
+        ],
+        [
+          47,
+          103
+        ],
+        [
+          62,
+          101
+        ],
+        [
+          82,
+          96
+        ]
+      ],
+      "surface": "weathered stone ridge path; Bridge B1 over ravine"
+    },
+    {
+      "id": "P07",
+      "name": "Northeast Descent to Central",
+      "type": "main",
+      "width": 3.5,
+      "points": [
+        [
+          82,
+          96
+        ],
+        [
+          76,
+          83
+        ],
+        [
+          69,
+          72
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          50,
+          58
+        ]
+      ],
+      "surface": "stone steps and cliffside path"
+    },
+    {
+      "id": "P08",
+      "name": "Central to Southeast Approach",
+      "type": "main",
+      "width": 4,
+      "points": [
+        [
+          50,
+          58
+        ],
+        [
+          61,
+          53
+        ],
+        [
+          71,
+          48
+        ],
+        [
+          80,
+          41
+        ],
+        [
+          88,
+          29
+        ]
+      ],
+      "surface": "packed earth and broken paving"
+    },
+    {
+      "id": "P09",
+      "name": "Southeast Return Loop",
+      "type": "secondary",
+      "width": 3,
+      "points": [
+        [
+          88,
+          29
+        ],
+        [
+          91,
+          43
+        ],
+        [
+          83,
+          55
+        ],
+        [
+          70,
+          59
+        ],
+        [
+          60,
+          53
+        ]
+      ],
+      "surface": "woodland trail and short boardwalk"
+    },
+    {
+      "id": "P10",
+      "name": "Southeast to Lower Junction",
+      "type": "secondary",
+      "width": 3,
+      "points": [
+        [
+          88,
+          29
+        ],
+        [
+          77,
+          20
+        ],
+        [
+          64,
+          17
+        ],
+        [
+          50,
+          23
+        ]
+      ],
+      "surface": "lower forest trail"
+    },
+    {
+      "id": "P11",
+      "name": "Central West Link",
+      "type": "secondary",
+      "width": 3,
+      "points": [
+        [
+          50,
+          58
+        ],
+        [
+          40,
+          53
+        ],
+        [
+          31,
+          49
+        ],
+        [
+          22,
+          48
+        ]
+      ],
+      "surface": "stone path"
+    },
+    {
+      "id": "P12",
+      "name": "Central East Link",
+      "type": "secondary",
+      "width": 3,
+      "points": [
+        [
+          50,
+          58
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          72,
+          63
+        ],
+        [
+          83,
+          55
+        ]
+      ],
+      "surface": "timber walkway; Bridge B2"
+    },
+    {
+      "id": "P13",
+      "name": "North Gate Approach",
+      "type": "main",
+      "width": 4,
+      "points": [
+        [
+          82,
+          96
+        ],
+        [
+          88,
+          102
+        ],
+        [
+          91,
+          109
+        ]
+      ],
+      "surface": "ancient stone stairs and landing"
+    },
+    {
+      "id": "P14",
+      "name": "Southwest Treasure Spur",
+      "type": "optional",
+      "width": 2,
+      "points": [
+        [
+          24,
+          39
+        ],
+        [
+          19,
+          33
+        ],
+        [
+          12,
+          31
+        ]
+      ],
+      "surface": "narrow root tunnel; dead-end treasure nook"
+    },
+    {
+      "id": "P15",
+      "name": "Southeast Treasure Spur",
+      "type": "optional",
+      "width": 2,
+      "points": [
+        [
+          78,
+          39
+        ],
+        [
+          86,
+          45
+        ],
+        [
+          94,
+          48
+        ]
+      ],
+      "surface": "short cliffside alcove"
+    },
+    {
+      "id": "P16",
+      "name": "Northwest Treasure Spur",
+      "type": "optional",
+      "width": 2,
+      "points": [
+        [
+          29,
+          80
+        ],
+        [
+          17,
+          82
+        ],
+        [
+          10,
+          78
+        ]
+      ],
+      "surface": "collapsed wall passage"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "name": "Upper Ravine Bridge",
+      "path": "P06",
+      "position": [
+        49,
+        102
+      ],
+      "width": 4,
+      "type": "wooden rope-railed bridge",
+      "crosses": "narrow waterfall ravine"
+    },
+    {
+      "id": "B2",
+      "name": "Central Stream Walkway",
+      "path": "P12",
+      "position": [
+        67,
+        62
+      ],
+      "width": 3,
+      "type": "stone-and-wood footbridge",
+      "crosses": "shallow turquoise stream"
+    },
+    {
+      "id": "B3",
+      "name": "Southwest Boardwalk",
+      "path": "P04",
+      "position": [
+        24,
+        62
+      ],
+      "width": 3,
+      "type": "weathered wooden boardwalk",
+      "crosses": "wet woodland channel"
+    }
+  ],
+  "treasure": [
+    {
+      "id": "T1",
+      "position": [
+        12,
+        31
+      ],
+      "region": "southwest",
+      "access": "P14",
+      "type": "optional chest"
+    },
+    {
+      "id": "T2",
+      "position": [
+        10,
+        78
+      ],
+      "region": "northwest",
+      "access": "P16",
+      "type": "optional chest"
+    },
+    {
+      "id": "T3",
+      "position": [
+        94,
+        48
+      ],
+      "region": "southeast",
+      "access": "P15",
+      "type": "optional chest"
+    }
+  ],
+  "enemy_encounters": [
+    {
+      "id": "E1",
+      "position": [
+        50,
+        15
+      ],
+      "region": "entrance",
+      "composition": "3 basic melee enemies",
+      "role": "tutorial combat"
+    },
+    {
+      "id": "E2",
+      "position": [
+        34,
+        30
+      ],
+      "region": "southwest approach",
+      "composition": "4 basic enemies",
+      "role": "patrol guarding route"
+    },
+    {
+      "id": "E3",
+      "position": [
+        14,
+        48
+      ],
+      "region": "switch 3",
+      "composition": "3 basic enemies + 1 stronger melee enemy",
+      "role": "switch guard"
+    },
+    {
+      "id": "E4",
+      "position": [
+        28,
+        72
+      ],
+      "region": "northwest climb",
+      "composition": "4 mixed enemies",
+      "role": "ambush near stairs"
+    },
+    {
+      "id": "E5",
+      "position": [
+        22,
+        89
+      ],
+      "region": "switch 1",
+      "composition": "2 melee + 1 ranged enemy",
+      "role": "switch guard"
+    },
+    {
+      "id": "E6",
+      "position": [
+        50,
+        58
+      ],
+      "region": "central clearing",
+      "composition": "5 mixed enemies",
+      "role": "central landmark encounter"
+    },
+    {
+      "id": "E7",
+      "position": [
+        70,
+        79
+      ],
+      "region": "waterfall ridge",
+      "composition": "3 mixed enemies",
+      "role": "ridge patrol"
+    },
+    {
+      "id": "E8",
+      "position": [
+        82,
+        96
+      ],
+      "region": "switch 2",
+      "composition": "2 melee + 1 elite enemy",
+      "role": "switch guard"
+    },
+    {
+      "id": "E9",
+      "position": [
+        79,
+        37
+      ],
+      "region": "southeast camp",
+      "composition": "5 mixed enemies",
+      "role": "camp encounter"
+    },
+    {
+      "id": "E10",
+      "position": [
+        88,
+        29
+      ],
+      "region": "switch 4",
+      "composition": "3 basic enemies + 1 elite enemy",
+      "role": "switch guard"
+    },
+    {
+      "id": "E11",
+      "position": [
+        88,
+        103
+      ],
+      "region": "exit approach",
+      "composition": "4 mixed enemies",
+      "role": "final gate approach"
+    }
+  ],
+  "environment_landmarks": [
+    {
+      "id": "L1",
+      "name": "Central Broken Shrine",
+      "position": [
+        50,
+        58
+      ],
+      "elevation": 4,
+      "visual": "large moss-covered stone ruin, readable from most paths"
+    },
+    {
+      "id": "L2",
+      "name": "Twin Waterfalls",
+      "position": [
+        72,
+        85
+      ],
+      "elevation": 8,
+      "visual": "two turquoise falls descending into a stream gorge"
+    },
+    {
+      "id": "L3",
+      "name": "Root-Covered Arch",
+      "position": [
+        31,
+        49
+      ],
+      "elevation": 3,
+      "visual": "ancient stone arch partly swallowed by roots"
+    },
+    {
+      "id": "L4",
+      "name": "Collapsed Watchtower",
+      "position": [
+        27,
+        79
+      ],
+      "elevation": 6,
+      "visual": "broken tower silhouette and optional treasure spur"
+    },
+    {
+      "id": "L5",
+      "name": "Abandoned Camp",
+      "position": [
+        80,
+        37
+      ],
+      "elevation": 3,
+      "visual": "weathered barricades, torn canvas and extinguished firepit"
+    }
+  ],
+  "gameplay_logic": {
+    "switch_state_storage": "boolean flags switch_1_active through switch_4_active",
+    "gate_check": "if all four flags are true, unlock exit_gate",
+    "switch_activation": "interactable trigger at each switch platform; activation persists for current level run",
+    "enemy_respawn": "do not respawn cleared mandatory switch-guard encounters during the same level run",
+    "optional_paths": "treasure spurs are optional dead ends; no mandatory objective is placed at their ends",
+    "navigation": "use landmarks, path lighting and natural framing; avoid minimap-only navigation dependency"
+  },
+  "implementation_notes": [
+    "This is a gameplay layout specification, not a finished 3D mesh or collision bake.",
+    "Use path polylines as centerlines; build walkable surfaces and collision to the stated widths.",
+    "Connect all main and secondary paths exactly as listed; optional treasure spurs intentionally terminate.",
+    "Keep the four switch platforms visually distinct and accessible from the connected path network.",
+    "Use ramps or stairs for elevation transitions; avoid un-climbable ledges on required routes.",
+    "Do not place trees, rocks, props or enemy blockers inside the stated walkable path widths.",
+    "Use mobile-friendly instancing, LODs, simplified collision meshes and scalable foliage density.",
+    "The exit gate is a transition point to Forest 2, not a boss gate; it remains locked until all four switches are active."
+  ]
+}
